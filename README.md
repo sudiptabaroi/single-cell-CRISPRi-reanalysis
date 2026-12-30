@@ -62,7 +62,7 @@ pair's similarity scored against both partners' own typical similarity, so that
 a target which resembles everything is not credited with resembling anything in
 particular.
 
-![Specificity of perturbation signatures in the GWAS screen](results/figures/specificity_GWAS.png)
+![Specificity of perturbation signatures in the GWAS screen](figures/specificity_GWAS.png)
 
 Of all 861 pairs in the GWAS screen, the most specific is **ABCC8–KCNJ11** —
 the two subunits of the β-cell ATP-sensitive potassium channel, recovered from
@@ -90,7 +90,7 @@ pins SCEPTRE to the exact commit used.
 Figures are produced by `scripts/10_diagnostic_figures.py`,
 `scripts/11_result_figures.py` and `scripts/12b_pathway_figures.py`, all against
 the shared rules in `scripts/figstyle.py`, which also carries a layout checker
-every figure must pass. Captions are in `results/figures/CAPTIONS.md`.
+every figure must pass. Captions are in `figures/CAPTIONS.md`.
 
 ## Status
 
