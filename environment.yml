@@ -1,0 +1,103 @@
+# Conda environment for perturbseq-bone-crispr
+#
+#     conda env create -f environment.yml
+#     conda activate crispr
+#     Rscript scripts/00_setup.R
+#
+# A THIRD environment, alongside your existing `gwas` and `cells`. Kept
+# separate on purpose: sceptre pins its own Matrix and Rcpp, which Seurat in
+# `cells` also depends on, so installing it there could break finished work.
+
+# Versions are pinned to the major release the results were made with. For the
+# exact builds (Linux x86-64), use environment-lock.txt instead:
+#
+#     conda create -n crispr --file environment-lock.txt
+#
+# sceptre is not a conda package; scripts/00_setup.R pins it to one commit.
+
+name: crispr
+
+channels:
+  - conda-forge
+  - bioconda          # for bioconductor-assorthead, see note below
+
+dependencies:
+  # --- R ------------------------------------------------------------------
+  # 4.5, not 4.4. sceptre 0.99.1 needs assorthead >= 1.4.0, and assorthead
+  # follows Bioconductor's R pairing: BioC 3.20 (R 4.4) only ships
+  # assorthead 1.0.1, which is too old. BioC 3.22 (R 4.5) ships 1.4.0.
+  - r-base=4.5
+
+  # --- the dependency that is neither on CRAN nor conda-forge -------------
+  # sceptre has `LinkingTo: Rcpp, BH, assorthead (>= 1.4.0)`. assorthead is a
+  # Bioconductor package (header-only C++ libraries), so install_github
+  # cannot resolve it and the sceptre build fails with
+  #   ERROR: dependency 'assorthead' is not available for package 'sceptre'
+  # Taking it from bioconda avoids needing BiocManager at all.
+  - bioconductor-assorthead>=1.4.0,<2
+
+  # --- build toolchain ----------------------------------------------------
+  # sceptre compiles from source, so the compilers must come from conda-forge
+  # to match the conda r-base they build against.
+  - c-compiler=2
+  - cxx-compiler=2
+  - make=4
+  - pkg-config=0.29
+  - zlib=1                      # sceptre's SystemRequirements
+
+  # --- sceptre's LinkingTo and Imports ------------------------------------
+  # Pre-installing these means install_github only has to build sceptre
+  # itself rather than pull a dozen packages from CRAN.
+  - r-rcpp>=1.0.9,<2
+  - r-bh=1
+  - r-matrix=1
+  - r-cowplot=1
+  - r-crayon=1
+  - r-data.table=1
+  - r-dplyr=1
+  - r-ggplot2=4
+  - r-scales=1
+  - r-purrr=1
+  - r-parallelly>=1.23.0,<2
+  - r-withr=3
+  - r-r.utils>=2.13.0,<3               # data.table needs it to read the .tsv.gz files
+
+  # --- pathway enrichment (12_pathways.R) ---------------------------------
+  # msigdbr 26 carries MSigDB 2026.2.Hs, so this pin fixes the gene sets as
+  # well as the code. fgsea is the ranked-list method the stage actually uses;
+  # clusterProfiler and org.Hs.eg.db are only for its over-representation
+  # cross-check, and the stage skips that if they are absent.
+  - bioconductor-fgsea=1
+  - r-msigdbr=26
+  - bioconductor-clusterprofiler=4
+  - bioconductor-org.hs.eg.db=3
+
+  # Not called by this project. Installing sceptre from GitHub pulls them in,
+  # and any that are absent are fetched from CRAN at whatever version is newest.
+  # Listing them here keeps them pinned and leaves sceptre as the only package
+  # that is not from conda.
+  - r-carrier=0
+  - r-lobstr=1
+  - r-mirai=2
+  - r-nanonext=1
+
+  # --- installing sceptre from GitHub -------------------------------------
+  - r-remotes=2
+  - git=2
+
+  # --- this project -------------------------------------------------------
+  - r-rcpparmadillo=15
+  - r-hdf5r=1                   # reading GSE261283's .h5seurat
+  - r-tidyr=1
+  - r-patchwork=1
+  - r-readr=2
+
+  # --- Python side ---------------------------------------------------------
+  # 01_download.py needs only the standard library; the rest
+  # are for the figures, scripts 10 and 11.
+  - python=3.12
+  - pandas=3
+  - numpy=2
+  - scipy=1
+  - matplotlib=3
+  - h5py=3

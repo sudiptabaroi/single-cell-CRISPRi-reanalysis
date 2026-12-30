@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------- raw data
+# Public, and fetched by scripts/01_download.py. Several GB; vendoring it
+# into the repository would make the clone unusable and adds nothing, since
+# anyone can download the same files from GEO.
+data/
+
+# ------------------------------------------------- large regenerable tables
+# discovery_all_<screen>.csv is every tested pair, 96.8 MB for GWAS. GitHub's
+# hard limit is 100 MB per file and it warns above 50 MB. It is regenerable
+# from data/processed/ by 08_verify.R, so it is documented rather than stored.
+# discovery_hits_<screen>.csv -- the significant pairs -- IS committed.
+results/discovery_all_*.csv
+
+# ------------------------------------------------------- superseded figures
+# Kept locally so earlier versions can be compared; not part of the record.
+results/archive/
+
+# --------------------------------------------------------- work in progress
+# Briefs and reports written while rebuilding the figures. Useful locally,
+# not part of the project.
+FIGURE_REBUILD_BRIEF.md
+FIGURE_REBUILD_REPORT.md
+
+# ------------------------------------------------------------- run artefacts
+*.log
+STATUS_*.txt
+nohup.out
+
+# ------------------------------------------------------------------------- R
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+*.Rproj
+
+# -------------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ------------------------------------------------------------------------ OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Every tested pair, in both forms: 93 MB and 85 MB for GWAS. Regenerable
+# from data/processed/ by 08_verify.R. The exception keeps the file that
+# matters -- the significant pairs only.
+results/discovery_*.csv
+!results/discovery_hits_*.csv
+
+# sceptre's own saved result objects, written by stage 07 and reproduced by it.
+results/sceptre_outputs/

@@ -1,0 +1,7 @@
+"filter","cells_removed","percent","sceptre_reported","matches_sceptre","screen","cells_before","cells_after","sceptre_kept","selfcheck_ok","source"
+"N response UMIs",407,1.99656610252637,407,TRUE,"RQC",20385,11583,11583,TRUE,"sceptre default"
+"N nonzero responses",408,2.00147167034584,408,TRUE,"RQC",20385,11583,11583,TRUE,"sceptre default"
+"Percent mito",340,1.66789305862154,340,TRUE,"RQC",20385,11583,11583,TRUE,"sceptre default"
+"Zero or 2+ gRNAs",8715,42.7520235467255,8715,TRUE,"RQC",20385,11583,11583,TRUE,"recomputed"
+"User-specified",0,0,0,TRUE,"RQC",20385,11583,11583,TRUE,"recomputed"
+"Any filter",8802,43.1788079470199,8802,TRUE,"RQC",20385,11583,11583,TRUE,"recomputed"

@@ -1,0 +1,51 @@
+=== signature comparison: RQC === 2026-12-29 22:32:03
+rows read: 548477
+kept 443972 pairs that passed pairwise QC
+targets: 29   genes: 18342
+genes measured per target: min 66%, median 86%, max 91%
+
+--- pairwise Spearman correlation of log2FC signatures ---
+pairs compared: 406
+rho: min -0.023, median 0.120, max 0.352
+
+  most similar 15 pairs:
+    target A       target B           rho  n genes
+    ABCE1          RACK1            0.352    15595
+    ABCE1          RPL26            0.257    15026
+    GIGYF2         RACK1            0.257    15785
+    ABCE1          XRN1             0.239    15696
+    EDF1           GIGYF2           0.230    15735
+    RACK1          XRN1             0.213    15948
+    ABCE1          ASCC3            0.212    15269
+    ASCC1          GCN1             0.205    15603
+    HBS1L          N4BP2            0.203    15766
+    GIGYF2         XRN1             0.201    15910
+    ABCE1          HSPA9            0.200    12106
+    N4BP2          XRN1             0.199    15945
+    ASCC1          EIF2AK4          0.198    15463
+    LTN1           ZZEF1            0.197    15561
+    GCN1           LTN1             0.196    15922
+
+  most ANTI-correlated 5 pairs:
+    HSPA9          PELO             0.015    11990
+    HSPA9          KLHDC10          0.008    12107
+    HSPA9          TCF25            0.003    12085
+    ABCE1          PELO            -0.001    13683
+    PELO           RACK1           -0.023    13712
+
+--- the ZZEF1 / EDF1 question ---
+  rho = 0.134 over 15465 shared genes
+  rank 152 of 406 pairs (percentile 62.8%, 100% = most similar)
+  INTERPRETATION: the paper says ZZEF1 acts through EDF1. If so this pair
+  should sit well above a typical pair. A middling rank does not refute
+  their mouse and islet evidence; it says this screen alone doesn't show it.
+  ZZEF1's single most similar perturbation: LTN1 (rho 0.197)
+  EDF1's single most similar perturbation: GIGYF2 (rho 0.230)
+
+wrote results/signature_correlations_RQC.csv
+
+clustering order (average linkage on 1 - rho):
+  HSP90B1 PELO TRIP4 HSPA9 RPL26 ASCC3 XRN1 ABCE1 RACK1 TCF25 KLHDC10 EDF1 GIGYF2 LTN1 ZZEF1 HSPA4 HBS1L N4BP2 NEMF EIF2AK4 ASCC1 GCN1 PTRH1 GTPBP2 ABCF2 RCHY1 ASCC2 MAP3K20 ZNF598
+  (run 11_result_figures.py for the heatmap)
+
+=== done ===

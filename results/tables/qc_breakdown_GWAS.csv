@@ -1,0 +1,6 @@
+"filter","cells_removed","percent","sceptre_reported","matches_sceptre","screen","cells_before","cells_after","sceptre_kept","selfcheck_ok","source"
+"N response UMIs",832,1.99798280582105,832,TRUE,"GWAS",41642,39515,39515,TRUE,"sceptre default"
+"N nonzero responses",827,1.98597569761299,827,TRUE,"GWAS",41642,39515,39515,TRUE,"sceptre default"
+"Percent mito",1438,3.45324432063782,1438,TRUE,"GWAS",41642,39515,39515,TRUE,"sceptre default"
+"User-specified",0,0,0,TRUE,"GWAS",41642,39515,39515,TRUE,"recomputed"
+"Any filter",2127,5.10782383170837,2127,TRUE,"GWAS",41642,39515,39515,TRUE,"recomputed"

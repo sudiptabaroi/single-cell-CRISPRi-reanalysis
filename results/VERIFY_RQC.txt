@@ -1,0 +1,134 @@
+=== verification: RQC === 2026-12-29 22:31:15
+checkpoint: sceptre_RQC_s07_discovery.rds  (403.9 MB, modified 2026-12-29 09:47:04)
+
+--- object ---
+An object of class sceptre_object.
+
+Attributes of the data:
+	• 20385 cells (11583 after cellwise QC)
+	• 36601 responses
+	• Low multiplicity-of-infection 
+	• 49 targeting gRNAs (distributed across 29 targets) 
+	• 14 non-targeting gRNAs 
+	• 6 covariates (batch, grna_n_nonzero, grna_n_umis, response_n_nonzero, response_n_umis, response_p_mito)
+
+Analysis status:
+	✓ import_data()
+	✓ set_analysis_parameters()
+	✓ assign_grnas()
+	✓ run_qc()
+	✗ run_calibration_check()
+	✗ run_power_check()
+	✓ run_discovery_analysis()
+
+Analysis parameters: 
+	• Discovery pairs: data frame with 548477 pairs (443972 after pairwise QC)
+	• Positive control pairs: data frame with 29 pairs (29 after pairwise QC)
+	• Sidedness of test: both
+	• Control group: non-targeting cells
+	• Resampling mechanism: permutations
+	• gRNA integration strategy: union
+	• Resampling approximation: skew normal
+	• Multiple testing adjustment: BH at level 0.1
+	• N nonzero treatment cells threshold: 7
+	• N nonzero control cells threshold: 7
+	• Formula object: log(response_n_nonzero) + log(response_n_umis) + batch
+
+gRNA-to-cell assignment information:
+	• Assignment method: maximum
+	• Mean N cells per gRNA: 214.06
+	• Mean N gRNAs per cell (MOI): not computed when using "maximum" assignment method
+
+Summary of results:
+	• N discovery pairs called as significant: 3383/443972
+
+--- 1. calibration (negative controls; p should be uniform) ---
+  (not in the stage-4 object; reading the stage-2 checkpoint instead)
+  pairs tested      : 5000
+  median p          : 0.5080   (expect ~0.5)
+  fraction p < 0.05 : 0.0520   (expect ~0.05)
+  called significant: 0 of 5000  (every one is a false positive)
+  median |log2FC|   : 0.131   (expect ~0)
+  KS vs uniform     : D = 0.0168, p = 0.119
+  VERDICT: calibration looks sound
+  wrote results/calibration_RQC.csv
+  (the QQ plot is drawn by 11_result_figures.py, with a confidence band)
+
+--- 2. positive controls (each target vs its OWN gene) ---
+  (not in the stage-4 object; reading sceptre_RQC_s07_power.rds instead)
+  rows: 29   unit of a row: target
+  passed pairwise QC: 29 of 29
+  with clear knockdown (log2FC < -1, p < 0.05): 29 of 29
+  median log2FC: -2.18  (= 22% of transcript left)
+  wrote results/power_check_RQC.csv  (for 11_result_figures.py)
+
+--- 3. discovery ---
+  pairs tested : 548477
+  passed pairwise QC : 443972 (80.9%)  <- answers the open question
+  significant at BH 0.1 : 3383 pairs (0.617% of those tested)
+  targets with >=1 hit  : 29
+  hits per target:
+     RACK1           1112
+     ABCE1            874
+     HSPA9            552
+     RPL26            192
+     XRN1             173
+     GIGYF2            87
+     ASCC3             84
+     EDF1              29
+     LTN1              23
+     ASCC1             20
+     ABCF2             19
+     GTPBP2            18
+     GCN1              17
+     HSP90B1           16
+     MAP3K20           16
+     PTRH1             16
+     RCHY1             14
+     HBS1L             13
+     TCF25             13
+     KLHDC10           12
+     PELO              11
+     ZNF598            11
+     ZZEF1             11
+     N4BP2             10
+     NEMF              10
+     TRIP4             10
+     EIF2AK4            8
+     HSPA4              8
+     ASCC2              4
+  direction: 1952 up, 1431 down
+
+  strongest 25 hits:
+     target         response              log2FC           p
+     ABCE1          ENSG00000156508       -1.195   4.49e-100
+     ASCC1          ENSG00000166295       -2.223    2.21e-95
+     RACK1          ENSG00000173418        0.756    8.01e-59
+     ABCE1          ENSG00000177954       -0.605    2.37e-58
+     RACK1          ENSG00000156508       -0.504    5.18e-58
+     ABCE1          ENSG00000171858       -0.715    9.90e-58
+     RACK1          ENSG00000145425       -0.627    1.24e-57
+     RACK1          ENSG00000122406       -0.682    8.79e-55
+     RACK1          ENSG00000198034       -0.651    5.84e-54
+     RACK1          ENSG00000188846       -0.580    6.20e-54
+     RACK1          ENSG00000164587       -0.606    1.95e-53
+     HSPA9          ENSG00000172216        2.867    1.61e-52
+     ABCE1          ENSG00000171863       -0.590    1.19e-50
+     ABCE1          ENSG00000186468       -0.728    1.27e-50
+     RACK1          ENSG00000142676       -0.535    6.45e-49
+     RACK1          ENSG00000186468       -0.572    1.05e-48
+     ABCE1          ENSG00000177600       -0.604    1.82e-48
+     ABCE1          ENSG00000115268       -0.558    1.45e-46
+     ABCE1          ENSG00000142534       -0.663    2.04e-46
+     ABCE1          ENSG00000137154       -0.570    3.03e-46
+     ABCE1          ENSG00000105193       -0.567    9.60e-46
+     RACK1          ENSG00000142937       -0.467    1.63e-45
+     RACK1          ENSG00000149273       -0.558    6.51e-45
+     ABCE1          ENSG00000149273       -0.596    4.04e-44
+     ABCE1          ENSG00000173812        0.527    6.59e-43
+  (gene symbols added)
+
+  wrote results/discovery_hits_RQC.csv
+  wrote results/discovery_all_RQC.csv
+
+=== done ===

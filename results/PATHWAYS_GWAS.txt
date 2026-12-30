@@ -1,0 +1,107 @@
+=== pathway enrichment: GWAS === 2026-12-30 02:12:01
+fgsea 1.36.2 | msigdbr 26.2.0
+pairs passing pairwise QC: 821,188 over 42 targets
+targets placed on the genome: 42 of 42
+pairs within 300 kb of their own target: 387, of which 40 are hits (10.34%, against 1.01% for pairs on another chromosome)
+wrote results/tables/neighbour_distance_GWAS.csv
+
+--- gene sets ---
+GO:BP      6891 sets, 12336 of the screen's genes annotated, MSigDB 2026.2.Hs
+REACTOME   1865 sets,  8546 of the screen's genes annotated, MSigDB 2026.2.Hs
+8756 sets in all, 4328 left after the 15-500 gene size filter
+
+--- GSEA on the full ranked list, BH within each target ---
+all pairs: 42 targets tested, 181536 target-set rows, 7888 significant at BH 0.05
+rows written: 20259 of 181536 (padj < 0.25)
+wrote results/tables/pathways_GWAS.csv
+
+--- enrichment summary ---
+targets tested: 42   gene sets tested per target: 4328
+significant target-set pairs at BH 0.05: 7888 (2008 distinct sets)
+
+per target (most enriched first):
+  KCNJ11         628 sets   281 up   347 down
+  ANKH           513 sets   215 up   298 down
+  MADD           474 sets   285 up   189 down
+  SGSM2          470 sets   429 up    41 down
+  POC5           454 sets   252 up   202 down
+  ABCC8          453 sets   340 up   113 down
+  IRF2BP1        432 sets    92 up   340 down
+  ARAP1          411 sets    84 up   327 down
+  WFS1           362 sets   132 up   230 down
+  CAMK2B         326 sets   188 up   138 down
+  SLC30A8        305 sets   235 up    70 down
+  PELO           302 sets   235 up    67 down
+  MLX            291 sets   277 up    14 down
+  COBLL1         269 sets    28 up   241 down
+  SLC16A11       210 sets    35 up   175 down
+  PCSK1          204 sets    56 up   148 down
+  G6PC2          202 sets   143 up    59 down
+  PNPLA3         202 sets   169 up    33 down
+  PLCB3          160 sets   154 up     6 down
+  MINDY1         147 sets   128 up    19 down
+  PIM3           143 sets    45 up    98 down
+  TPCN2          130 sets     7 up   123 down
+  SCTR           129 sets    89 up    40 down
+  KIF9           126 sets   122 up     4 down
+  CEP68          100 sets    60 up    40 down
+  SND1            97 sets    51 up    46 down
+  MPHOSPH9        74 sets    39 up    35 down
+  GRB14           54 sets     3 up    51 down
+  ZHX3            41 sets    14 up    27 down
+  PTPRT           40 sets    38 up     2 down
+  GPSM1           38 sets     2 up    36 down
+  ANKRD36C        37 sets    31 up     6 down
+  CALCOCO2        21 sets    19 up     2 down
+  GIPR            12 sets     0 up    12 down
+  PAX4             8 sets     1 up     7 down
+  CPA1             7 sets     1 up     6 down
+  KLHL42           7 sets     7 up     0 down
+  KCNK16           6 sets     6 up     0 down
+  THADA            3 sets     3 up     0 down
+
+targets with NO significant set: 3 -- C17orf58, SFI1, ZZEF1
+
+enrichments resting on 1-2 genes: 17 of 7888 (0.2%)
+  worst: GRB14 (4), MADD (3), MLX (3), SGSM2 (2), KCNJ11 (1), MPHOSPH9 (1), PELO (1), PLCB3 (1), SLC30A8 (1)
+
+sets significant for more than half of the 42 targets: 29
+  Eukaryotic translation elongation                          33 targets
+  Eukaryotic translation initiation                          31 targets
+  Response of eif2ak4 gcn2 to amino acid deficiency          31 targets
+  Cellular response to starvation                            31 targets
+  Srp dependent cotranslational protein targeting to membran 31 targets
+  Translation                                                30 targets
+  Selenoamino acid metabolism                                30 targets
+  Sars cov 1 modulates host translation machinery            30 targets
+  Metabolism of amino acids and derivatives                  29 targets
+  Ribosome associated quality control                        29 targets
+  Cytoplasmic translation                                    29 targets
+  Influenza infection                                        29 targets
+  (these describe the screen, not one target; 12b_pathway_figures.py puts them in their own panel)
+
+--- repeat, with pairs within 300 kb of their own target removed ---
+proximity-flagged removed: 42 targets tested, 181476 target-set rows, 8560 significant at BH 0.05
+significant sets: 7888 before, 8560 after; 545 lost, 1217 gained
+largest NES changes:
+  MPHOSPH9   Cytoplasmic translational elongation         -2.38 -> +1.21
+  MPHOSPH9   Translational elongation                     -2.23 -> +1.19
+  CPA1       Negative regulation of protein localization  -2.40 -> +0.89
+  CPA1       Negative regulation of protein localization  -2.34 -> +0.94
+  MPHOSPH9   Ribosome disassembly                         -2.50 -> +0.77
+  CPA1       Regulation of protein localization to plasma -2.13 -> +1.00
+  CPA1       Mesoderm development                         -2.30 -> +0.83
+  CPA1       Negative regulation of canonical wnt signali -2.02 -> +1.09
+wrote results/tables/pathways_GWAS_no_proximal.csv
+
+--- cross-check: over-representation on the thresholded hits ---
+  MADD          3726 hits of 19634 tested  ->  152 sets at BH 0.05
+  SND1           576 hits of 19634 tested  ->  35 sets at BH 0.05
+  SGSM2          532 hits of 19628 tested  ->  87 sets at BH 0.05
+  PELO           490 hits of 19634 tested  ->  62 sets at BH 0.05
+  MPHOSPH9       488 hits of 19634 tested  ->  132 sets at BH 0.05
+wrote results/tables/pathways_ora_GWAS.csv
+GO:BP sets significant by GSEA: 4007; by over-representation: 468; by both: 150
+  e.g. Cytoplasmic translation; Generation of precursor metabolites and energy; Oxidative phosphorylation; Mitochondrial electron transport nadh to ubiquinone
+
+=== done ===

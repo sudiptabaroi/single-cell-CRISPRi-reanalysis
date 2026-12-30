@@ -1,0 +1,147 @@
+=== verification: GWAS === 2026-12-29 22:30:12
+checkpoint: sceptre_GWAS_s07_discovery.rds  (904.5 MB, modified 2026-12-29 16:39:28)
+
+--- object ---
+An object of class sceptre_object.
+
+Attributes of the data:
+	• 41642 cells (39515 after cellwise QC)
+	• 36601 responses
+	• High multiplicity-of-infection 
+	• 112 targeting gRNAs (distributed across 42 targets) 
+	• 21 non-targeting gRNAs 
+	• 6 covariates (batch, grna_n_nonzero, grna_n_umis, response_n_nonzero, response_n_umis, response_p_mito)
+
+Analysis status:
+	✓ import_data()
+	✓ set_analysis_parameters()
+	✓ assign_grnas()
+	✓ run_qc()
+	✗ run_calibration_check()
+	✗ run_power_check()
+	✓ run_discovery_analysis()
+
+Analysis parameters: 
+	• Discovery pairs: data frame with 824628 pairs (821188 after pairwise QC)
+	• Positive control pairs: data frame with 42 pairs (42 after pairwise QC)
+	• Sidedness of test: both
+	• Resampling mechanism: conditional resampling
+	• gRNA integration strategy: union
+	• Resampling approximation: skew normal
+	• Multiple testing adjustment: BH at level 0.1
+	• N nonzero treatment cells threshold: 7
+	• N nonzero control cells threshold: 7
+	• Formula object: log(response_n_nonzero) + log(response_n_umis) + log(grna_n_nonzero + 1) + log(grna_n_umis + 1) + batch
+
+gRNA-to-cell assignment information:
+	• Assignment method: mixture
+	• Mean N cells per gRNA: 508.43
+	• Mean N gRNAs per cell (MOI): 1.62 
+	• gRNA assignment formula object: log(response_n_nonzero) + log(response_n_umis) + log(grna_n_nonzero + 1) + log(grna_n_umis + 1) + batch
+
+Summary of results:
+	• N discovery pairs called as significant: 8347/821188
+
+--- 1. calibration (negative controls; p should be uniform) ---
+  (not in the stage-4 object; reading the stage-2 checkpoint instead)
+  pairs tested      : 5000
+  median p          : 0.4920   (expect ~0.5)
+  fraction p < 0.05 : 0.0526   (expect ~0.05)
+  called significant: 1 of 5000  (every one is a false positive)
+  median |log2FC|   : 0.093   (expect ~0)
+  KS vs uniform     : D = 0.0134, p = 0.331
+  VERDICT: calibration looks sound
+  wrote results/calibration_GWAS.csv
+  (the QQ plot is drawn by 11_result_figures.py, with a confidence band)
+
+--- 2. positive controls (each target vs its OWN gene) ---
+  (not in the stage-4 object; reading sceptre_GWAS_s07_power.rds instead)
+  rows: 42   unit of a row: target
+  passed pairwise QC: 42 of 42
+  with clear knockdown (log2FC < -1, p < 0.05): 42 of 42
+  median log2FC: -2.15  (= 22% of transcript left)
+  wrote results/power_check_GWAS.csv  (for 11_result_figures.py)
+
+--- 3. discovery ---
+  pairs tested : 824628
+  passed pairwise QC : 821188 (99.6%)  <- answers the open question
+  significant at BH 0.1 : 8347 pairs (1.012% of those tested)
+  targets with >=1 hit  : 42
+  hits per target:
+     MADD            3726
+     SND1             576
+     SGSM2            532
+     PELO             490
+     MPHOSPH9         488
+     ABCC8            329
+     KCNJ11           281
+     GRB14            241
+     IRF2BP1          162
+     WFS1             162
+     CAMK2B           117
+     ANKH              94
+     POC5              78
+     MLX               75
+     COBLL1            60
+     MINDY1            60
+     CEP68             52
+     PNPLA3            52
+     SLC30A8           51
+     GIPR              45
+     SCTR              43
+     PIM3              39
+     PLCB3             39
+     G6PC2             38
+     ZHX3              37
+     KIF9              36
+     KCNK16            35
+     ZZEF1             33
+     ANKRD36C          32
+     ARAP1             32
+     CPA1              32
+     PTPRT             31
+     PCSK1             30
+     THADA             30
+     C17orf58          29
+     CALCOCO2          28
+     KLHL42            28
+     SLC16A11          28
+     TPCN2             27
+     GPSM1             17
+     SFI1              17
+     PAX4              15
+  direction: 4328 up, 4019 down
+
+  strongest 25 hits:
+     target         response              log2FC           p
+     MPHOSPH9       ENSG00000198840        0.531   1.17e-247
+     MPHOSPH9       ENSG00000130921       -1.529   4.51e-182
+     MADD           ENSG00000166710        0.355   2.92e-179
+     MPHOSPH9       ENSG00000198763        0.459   2.35e-152
+     SND1           ENSG00000074696       -0.459   1.43e-148
+     MPHOSPH9       ENSG00000198899        0.402   2.94e-144
+     SGSM2          ENSG00000205517       -0.832   6.68e-126
+     MADD           ENSG00000171863        0.240   1.04e-114
+     MPHOSPH9       ENSG00000198888        0.370   2.80e-114
+     MADD           ENSG00000122406        0.267   2.56e-111
+     MADD           ENSG00000135404        0.333   2.95e-103
+     MADD           ENSG00000174748        0.258   5.20e-101
+     MADD           ENSG00000133112        0.210    2.54e-99
+     MADD           ENSG00000143947        0.235    5.63e-97
+     SND1           ENSG00000279078       -2.028    1.04e-96
+     MADD           ENSG00000163041        0.184    7.30e-90
+     MADD           ENSG00000100316        0.215    8.80e-90
+     ZZEF1          ENSG00000167740       -1.195    1.16e-86
+     SND1           ENSG00000140612       -0.310    1.84e-84
+     MADD           ENSG00000118271        0.439    2.01e-84
+     MPHOSPH9       ENSG00000198938        0.266    4.31e-83
+     MADD           ENSG00000156467        0.258    8.22e-82
+     ANKRD36C       ENSG00000232931       -2.095    1.76e-81
+     MADD           ENSG00000149273        0.199    1.55e-79
+     MPHOSPH9       ENSG00000198727        0.260    5.43e-78
+  (gene symbols added)
+
+  wrote results/discovery_hits_GWAS.csv
+  wrote results/discovery_all_GWAS.csv
+
+=== done ===

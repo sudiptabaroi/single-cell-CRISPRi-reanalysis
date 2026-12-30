@@ -1,0 +1,95 @@
+=== pathway enrichment: RQC === 2026-12-30 02:40:57
+fgsea 1.36.2 | msigdbr 26.2.0
+pairs passing pairwise QC: 443,972 over 29 targets
+targets placed on the genome: 29 of 29
+pairs within 300 kb of their own target: 246, of which 9 are hits (3.66%, against 0.76% for pairs on another chromosome)
+wrote results/tables/neighbour_distance_RQC.csv
+
+--- gene sets ---
+GO:BP      6883 sets, 12000 of the screen's genes annotated, MSigDB 2026.2.Hs
+REACTOME   1860 sets,  8331 of the screen's genes annotated, MSigDB 2026.2.Hs
+8743 sets in all, 4243 left after the 15-500 gene size filter
+
+--- GSEA on the full ranked list, BH within each target ---
+all pairs: 29 targets tested, 115999 target-set rows, 3298 significant at BH 0.05
+rows written: 8217 of 115999 (padj < 0.25)
+wrote results/tables/pathways_RQC.csv
+
+--- enrichment summary ---
+targets tested: 29   gene sets tested per target: 4243
+significant target-set pairs at BH 0.05: 3298 (1108 distinct sets)
+
+per target (most enriched first):
+  XRN1           410 sets   118 up   292 down
+  HSPA9          382 sets   124 up   258 down
+  N4BP2          317 sets     9 up   308 down
+  MAP3K20        267 sets    38 up   229 down
+  HBS1L          256 sets    39 up   217 down
+  RACK1          241 sets    23 up   218 down
+  RPL26          220 sets   148 up    72 down
+  HSP90B1        173 sets     4 up   169 down
+  PTRH1          158 sets    13 up   145 down
+  ABCF2          148 sets    52 up    96 down
+  GIGYF2         123 sets    62 up    61 down
+  RCHY1           84 sets    18 up    66 down
+  ABCE1           82 sets    18 up    64 down
+  ASCC3           65 sets    35 up    30 down
+  GTPBP2          58 sets    33 up    25 down
+  ASCC1           43 sets    42 up     1 down
+  ASCC2           43 sets    30 up    13 down
+  HSPA4           40 sets    32 up     8 down
+  GCN1            34 sets     1 up    33 down
+  KLHDC10         33 sets     2 up    31 down
+  TCF25           33 sets    10 up    23 down
+  LTN1            31 sets     6 up    25 down
+  PELO            28 sets    23 up     5 down
+  EIF2AK4         14 sets    13 up     1 down
+  TRIP4           10 sets     1 up     9 down
+  ZZEF1            4 sets     0 up     4 down
+  ZNF598           1 sets     0 up     1 down
+
+targets with NO significant set: 2 -- EDF1, NEMF
+
+enrichments resting on 1-2 genes: 23 of 3298 (0.7%)
+  worst: XRN1 (14), HSPA9 (4), RACK1 (2), ABCE1 (1), LTN1 (1), RPL26 (1)
+
+sets significant for more than half of the 29 targets: 14
+  Response of eif2ak4 gcn2 to amino acid deficiency          17 targets
+  Translation                                                17 targets
+  Selenoamino acid metabolism                                16 targets
+  Eukaryotic translation elongation                          16 targets
+  Ribosome associated quality control                        16 targets
+  Regulation of expression of slits and robos                16 targets
+  Srp dependent cotranslational protein targeting to membran 16 targets
+  Ribosome quality control rqc complex extracts and degrades 16 targets
+  Influenza infection                                        15 targets
+  Influenza viral rna transcription and replication          15 targets
+  Nonsense mediated decay nmd                                15 targets
+  Cytoplasmic translation                                    15 targets
+  (these describe the screen, not one target; 12b_pathway_figures.py puts them in their own panel)
+
+--- repeat, with pairs within 300 kb of their own target removed ---
+proximity-flagged removed: 29 targets tested, 115944 target-set rows, 3233 significant at BH 0.05
+significant sets: 3298 before, 3233 after; 337 lost, 272 gained
+largest NES changes:
+  ASCC1      Synthesis of dna                             -2.65 -> +1.31
+  ASCC1      Dna replication pre initiation               -2.53 -> +1.38
+  ASCC1      Switching of origins to a post replicative s -2.85 -> +0.99
+  ASCC1      Dna replication                              -2.31 -> +1.42
+  ASCC1      Cdk mediated phosphorylation and removal of  -2.80 -> +0.78
+  ASCC1      Senescence associated secretory phenotype sa -2.59 -> +0.99
+  ASCC1      Transcriptional regulation by ventx          -2.69 -> +0.89
+  ASCC1      S phase                                      -2.44 -> +1.09
+wrote results/tables/pathways_RQC_no_proximal.csv
+
+--- cross-check: over-representation on the thresholded hits ---
+  RACK1         1112 hits of 16479 tested  ->  67 sets at BH 0.05
+  ABCE1          874 hits of 16064 tested  ->  39 sets at BH 0.05
+  HSPA9          552 hits of 12115 tested  ->  59 sets at BH 0.05
+  RPL26          192 hits of 15376 tested  ->  46 sets at BH 0.05
+  XRN1           173 hits of 16710 tested  ->  7 sets at BH 0.05
+wrote results/tables/pathways_ora_RQC.csv
+GO:BP sets significant by GSEA: 1666; by over-representation: 218; by both: 100
+  e.g. Ribosomal small subunit assembly; Cytoplasmic translation; Rrna processing; Ribonucleoprotein complex biogenesis
+
+=== done ===

@@ -1,0 +1,45 @@
+=== signature comparison: GWAS === 2026-12-29 22:31:46
+rows read: 824628
+kept 821188 pairs that passed pairwise QC
+targets: 42   genes: 19635
+genes measured per target: min 95%, median 100%, max 100%
+
+--- pairwise Spearman correlation of log2FC signatures ---
+pairs compared: 861
+rho: min -0.077, median 0.040, max 0.224
+
+  most similar 15 pairs:
+    target A       target B           rho  n genes
+    MADD           SGSM2            0.224    19627
+    ABCC8          KCNJ11           0.211    19606
+    MADD           SND1             0.187    19633
+    ANKH           MADD             0.176    19589
+    MADD           SLC30A8          0.173    19632
+    MADD           MINDY1           0.161    19630
+    KCNJ11         WFS1             0.158    19355
+    G6PC2          MADD             0.147    19621
+    ANKH           CAMK2B           0.141    19575
+    MPHOSPH9       WFS1             0.140    19365
+    PELO           SGSM2            0.137    19627
+    MADD           POC5             0.136    19633
+    KCNJ11         MPHOSPH9         0.135    19612
+    CAMK2B         MADD             0.128    19618
+    CAMK2B         SCTR             0.127    19618
+
+  most ANTI-correlated 5 pairs:
+    MLX            MPHOSPH9        -0.054    19633
+    MADD           TPCN2           -0.061    18763
+    ABCC8          TPCN2           -0.062    18760
+    ARAP1          MLX             -0.066    18877
+    IRF2BP1        MLX             -0.077    19421
+
+--- the ZZEF1 / EDF1 question ---
+  one of ZZEF1 / EDF1 is not among this screen's surviving targets.
+
+wrote results/signature_correlations_GWAS.csv
+
+clustering order (average linkage on 1 - rho):
+  TPCN2 ZZEF1 C17orf58 SFI1 CALCOCO2 MLX PTPRT KCNK16 GRB14 KLHL42 ZHX3 IRF2BP1 ARAP1 COBLL1 ABCC8 KCNJ11 MPHOSPH9 WFS1 GIPR PAX4 SLC16A11 CEP68 PIM3 CPA1 ANKRD36C GPSM1 PCSK1 THADA KIF9 PNPLA3 MINDY1 PLCB3 G6PC2 SLC30A8 PELO SND1 ANKH MADD SGSM2 POC5 CAMK2B SCTR
+  (run 11_result_figures.py for the heatmap)
+
+=== done ===
